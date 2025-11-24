@@ -2,59 +2,40 @@
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
-    <title>قسم ببجي - KAPOO STORE</title>
+    <title>KAPOO STORE</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="sub-header">
-        <img src="images/pubg.png" class="section-logo" alt="ببجي">
+    <div id="dialog">مرحبا انت الان في افضل المتاجر الموجود استمتع بوقتك</div>
+
+    <header>
+        <h1>KAPOO STORE</h1>
+        <p>خدمة سريعة | أمان 100٪ | أسعار تنافسية</p>
     </header>
 
-    <div class="product-box">
-        <label>اختر المنتج:</label>
-        <select id="productSelect" onchange="updateProduct()">
-            <option value="60shda">60 شده</option>
-            <option value="120shda">120 شده</option>
-            <option value="325shda">325 شده</option>
-            <option value="krstala">كريستاله حمرا</option>
-            <option value="season">سيزون</option>
-            <option value="prime">برايم عادي</option>
-        </select>
-
-        <p>سعر المنتج: <span id="price">45</span> ج</p>
-        <label>ادخل ID الحساب:</label>
-        <input type="text" id="accountID" placeholder="ID الحساب">
-
-        <button onclick="openChat()">اذهب للدفع</button>
+    <div class="sections">
+        <a href="pubg.html" class="section-card">
+            <img src="images/pubg.png" alt="PUBG">
+            <h2>ببجي</h2>
+        </a>
+        <a href="freefire.html" class="section-card">
+            <img src="images/freefire.png" alt="Free Fire">
+            <h2>فري فاير</h2>
+        </a>
+        <a href="telegram.html" class="section-card">
+            <img src="images/telegram.png" alt="Telegram">
+            <h2>تليجرام</h2>
+        </a>
+        <a href="recharge.html" class="section-card">
+            <img src="images/recharge.png" alt="شحن وباقات">
+            <h2>شحن وباقات</h2>
+        </a>
+        <a href="logos.html" class="section-card">
+            <img src="images/logos.png" alt="تصميم لوجوهات">
+            <h2>تصميم لوجوهات</h2>
+        </a>
     </div>
 
-    <script>
-        const products = {
-            "60shda": 45,
-            "120shda": 100,
-            "325shda": 220,
-            "krstala": 140,
-            "season": 210,
-            "prime": 45
-        };
-
-        function updateProduct() {
-            const select = document.getElementById("productSelect");
-            const price = products[select.value];
-            document.getElementById("price").textContent = price;
-        }
-
-        function openChat() {
-            const select = document.getElementById("productSelect");
-            const product = select.value;
-            const price = products[product];
-            const id = document.getElementById("accountID").value;
-            const waNumber = "01284070117"; // رقم واتس
-            const tgUser = "@K_A_P_OO7"; // تيليجرام
-            const message = `المنتج: ${product}\nالسعر: ${price}ج\nID: ${id}`;
-            // تفتح الواتس
-            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
