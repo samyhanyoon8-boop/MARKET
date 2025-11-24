@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>قسم تليجرام - KAPOO STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="sub-header">
+        <img src="images/telegram.png" class="section-logo" alt="تليجرام">
+    </header>
+
+    <div class="product-box">
+        <label>اختر المنتج:</label>
+        <select id="productSelect" onchange="updateProduct()">
+            <option value="tgPremium">اشتراك تيلجرام مميز شهر 200ج</option>
+            <option value="bot100">بوتات مجال اختراق 100بوت 20ج</option>
+            <option value="botNaked">بوت خلع ملابس 50ج</option>
+        </select>
+
+        <p>سعر المنتج: <span id="price">200</span> ج</p>
+        <label>ادخل ID الحساب:</label>
+        <input type="text" id="accountID" placeholder="ID الحساب">
+
+        <button onclick="openChat()">اذهب للدفع</button>
+    </div>
+
+    <script>
+        const products = {
+            "tgPremium": 200,
+            "bot100": 20,
+            "botNaked": 50
+        };
+
+        function updateProduct() {
+            const select = document.getElementById("productSelect");
+            document.getElementById("price").textContent = products[select.value];
+        }
+
+        function openChat() {
+            const select = document.getElementById("productSelect");
+            const product = select.value;
+            const price = products[product];
+            const id = document.getElementById("accountID").value;
+            const waNumber = "01284070117";
+            const tgUser = "@K_A_P_OO7";
+            const message = `المنتج: ${product}\nالسعر: ${price}ج\nID: ${id}`;
+            // واتساب
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
+            // تليجرام
+            window.open(`https://t.me/${tgUser}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+    </script>
+</body>
+</html>

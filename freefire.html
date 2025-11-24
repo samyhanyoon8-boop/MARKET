@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>قسم فري فاير - KAPOO STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="sub-header">
+        <img src="images/freefire.png" class="section-logo" alt="فري فاير">
+    </header>
+
+    <div class="product-box">
+        <label>اختر المنتج:</label>
+        <select id="productSelect" onchange="updateProduct()">
+            <option value="weekly">عضويه اسبوعيه 75ج</option>
+            <option value="monthly">عضويه شهريه 350ج</option>
+            <option value="weeklyDiscount">عضويه اسبوعي مخفف 20ج</option>
+            <option value="dropDollar">دروب دولار 50ج</option>
+        </select>
+
+        <p>سعر المنتج: <span id="price">75</span> ج</p>
+        <label>ادخل ID الحساب:</label>
+        <input type="text" id="accountID" placeholder="ID الحساب">
+
+        <button onclick="openChat()">اذهب للدفع</button>
+    </div>
+
+    <script>
+        const products = {
+            "weekly": 75,
+            "monthly": 350,
+            "weeklyDiscount": 20,
+            "dropDollar": 50
+        };
+
+        function updateProduct() {
+            const select = document.getElementById("productSelect");
+            document.getElementById("price").textContent = products[select.value];
+        }
+
+        function openChat() {
+            const select = document.getElementById("productSelect");
+            const product = select.value;
+            const price = products[product];
+            const id = document.getElementById("accountID").value;
+            const waNumber = "01284070117";
+            const message = `المنتج: ${product}\nالسعر: ${price}ج\nID: ${id}`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+    </script>
+</body>
+</html>

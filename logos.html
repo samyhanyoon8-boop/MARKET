@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>قسم تصميم لوجوهات - KAPOO STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="sub-header">
+        <img src="images/logos.png" class="section-logo" alt="تصميم لوجوهات">
+    </header>
+
+    <div class="product-box">
+        <label>اختر المنتج:</label>
+        <select id="productSelect" onchange="updateProduct()">
+            <option value="logo">اللوجو 25ج</option>
+            <option value="logoPack">حزمة 3 لوجوهات 65ج</option>
+            <option value="sticker">استيكر 10ج</option>
+            <option value="stickerPack">حزمة 3 استيكرات 25ج</option>
+            <option value="whBanner">بانر واتس أعمال 15ج</option>
+        </select>
+
+        <p>سعر المنتج: <span id="price">25</span> ج</p>
+        <label>ادخل ID الحساب:</label>
+        <input type="text" id="accountID" placeholder="ID الحساب">
+
+        <button onclick="openChat()">اذهب للدفع</button>
+    </div>
+
+    <script>
+        const products = {
+            "logo": 25,
+            "logoPack": 65,
+            "sticker": 10,
+            "stickerPack": 25,
+            "whBanner": 15
+        };
+
+        function updateProduct() {
+            const select = document.getElementById("productSelect");
+            document.getElementById("price").textContent = products[select.value];
+        }
+
+        function openChat() {
+            const select = document.getElementById("productSelect");
+            const product = select.value;
+            const price = products[product];
+            const id = document.getElementById("accountID").value;
+            const waNumber = "201204390990";
+            const message = `المنتج: ${product}\nالسعر: ${price}ج\nID: ${id}`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+    </script>
+</body>
+</html>

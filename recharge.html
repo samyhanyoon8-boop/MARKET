@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>قسم شحن وباقات - KAPOO STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="sub-header">
+        <img src="images/recharge.png" class="section-logo" alt="شحن وباقات">
+    </header>
+
+    <div class="product-box">
+        <label>اختر المنتج:</label>
+        <select id="productSelect" onchange="updateProduct()">
+            <option value="card17">كرت فكه 17ج</option>
+            <option value="card22">كرت فكه 22ج</option>
+            <option value="card28">كرت فكه 28ج</option>
+            <option value="flex105">تجديد باقه فليكس فودافون 105ج</option>
+            <option value="flex215">تجديد باقه فليكس 215ج</option>
+            <option value="flex430">تجديد باقه فليكس 430ج</option>
+        </select>
+
+        <p>سعر المنتج: <span id="price">17</span> ج</p>
+        <label>ادخل ID الحساب:</label>
+        <input type="text" id="accountID" placeholder="ID الحساب">
+
+        <button onclick="openChat()">اذهب للدفع</button>
+    </div>
+
+    <script>
+        const products = {
+            "card17": 17,
+            "card22": 22,
+            "card28": 28,
+            "flex105": 105,
+            "flex215": 215,
+            "flex430": 430
+        };
+
+        function updateProduct() {
+            const select = document.getElementById("productSelect");
+            document.getElementById("price").textContent = products[select.value];
+        }
+
+        function openChat() {
+            const select = document.getElementById("productSelect");
+            const product = select.value;
+            const price = products[product];
+            const id = document.getElementById("accountID").value;
+            const waNumber = "01284070117";
+            const message = `المنتج: ${product}\nالسعر: ${price}ج\nID: ${id}`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+    </script>
+</body>
+</html>
